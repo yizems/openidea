@@ -41,6 +41,7 @@ import { HexViewer } from "./HexViewer";
 import { MediaViewer } from "./MediaViewer";
 import { isMediaPath, MAX_MEDIA_SIZE } from "./previewMedia";
 import { registerMarkdownLiveSource } from "./markdown/live";
+import { registerMarkdownNumbering } from "./markdown/numbering";
 import { setMarkdownMode, useMarkdownModes, useMarkdownSourceHidden } from "./markdown/modes";
 import type { LayoutMode } from "./layoutModes";
 import { registerSvgLiveSource } from "./svg/live";
@@ -215,6 +216,7 @@ export function activate(): () => void {
       items: (_menu, { paths: [path] }) =>
         path === activeEditor()?.ctx.path && canExtractImages() ? [{ kind: "action", action: EXTRACT_IMAGES }] : [],
     }),
+    registerMarkdownNumbering(),
     registerActions([...imageActions(), ...markdownActions(), ...markdownPreviewFontActions()]),
   ];
   return () => disposers.reverse().forEach((d) => d());
