@@ -4852,5 +4852,15 @@
   "Packages come from the Python in WSL and are read-only here. To change them, install them there (for example with pip in the distribution), then reload the list.": "Packages come from the Python in WSL and are read-only here. To change them, install them there (for example with pip in the distribution), then reload the list.",
   "{python} in WSL {distro}": "{python} in WSL {distro}",
   "Type the absolute path of the Python in WSL, such as /home/me/.venv/bin/python.": "Type the absolute path of the Python in WSL, such as /home/me/.venv/bin/python.",
-  "WSL distributions could not be listed: {e}": "WSL distributions could not be listed: {e}"
+  "WSL distributions could not be listed: {e}": "WSL distributions could not be listed: {e}",
+  "Jump To": "Jump To",
+  "Cannot open in another IDE": "Cannot open in another IDE",
+  "Open in Another IDE": "Open in Another IDE",
+  "Open the current project and file in another IDE, at the same line": "Open the current project and file in another IDE, at the same line",
+  "No editors configured": "No editors configured",
+  "Choose IDE executable": "Choose IDE executable",
+  "Executable path": "Executable path",
+  "Browse for executable": "Browse for executable",
+  "Show in menu": "Show in menu",
+  "Right-click a file in the editor and choose Jump To to open the same project and file, at the same line, in another IDE. Set each editor's executable and turn it on to show it in the menu; leave the path empty to use the default command on PATH.": "Right-click a file in the editor and choose Jump To to open the same project and file, at the same line, in another IDE. Set each editor's executable and turn it on to show it in the menu; leave the path empty to use the default command on PATH."
 }
