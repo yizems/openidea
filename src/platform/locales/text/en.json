@@ -6042,5 +6042,15 @@
   "Browse SSH Host": "Browse SSH Host",
   "Browse SSH Host…": "Browse SSH Host…",
   "Show the files of a deployment server or SSH host in the Remote Host tool window": "Show the files of a deployment server or SSH host in the Remote Host tool window",
-  "Opens the Remote Host file browser for an SSH configuration (`arg`: its id; otherwise a chooser).": "Opens the Remote Host file browser for an SSH configuration (`arg`: its id; otherwise a chooser)."
+  "Opens the Remote Host file browser for an SSH configuration (`arg`: its id; otherwise a chooser).": "Opens the Remote Host file browser for an SSH configuration (`arg`: its id; otherwise a chooser).",
+  "Jump To": "Jump To",
+  "Cannot open in another IDE": "Cannot open in another IDE",
+  "Open in Another IDE": "Open in Another IDE",
+  "Open the current project and file in another IDE, at the same line": "Open the current project and file in another IDE, at the same line",
+  "No editors configured": "No editors configured",
+  "Choose IDE executable": "Choose IDE executable",
+  "Executable path": "Executable path",
+  "Browse for executable": "Browse for executable",
+  "Show in menu": "Show in menu",
+  "Right-click a file in the editor and choose Jump To to open the same project and file, at the same line, in another IDE. Set each editor's executable and turn it on to show it in the menu; leave the path empty to use the default command on PATH.": "Right-click a file in the editor and choose Jump To to open the same project and file, at the same line, in another IDE. Set each editor's executable and turn it on to show it in the menu; leave the path empty to use the default command on PATH."
 }
