@@ -3,6 +3,7 @@ import { activateSettingsPages as agentsPages } from "./features/agents/settings
 import { installLocaleSync } from "./features/app/locale";
 import { activateSettingsPages as databasePages } from "./features/database/settingsPages";
 import { deferredSettingsPages } from "./features/deferredSettingsPages";
+import { activateSettingsPages as jumpToPages } from "./features/jumpTo/settingsPages";
 import { activateSettingsPages as pluginsPages } from "./features/plugins/settingsPages";
 import { activate as projectTrust } from "./features/project-trust";
 import { activateSettingsWindow } from "./features/settings/settingsWindow";
@@ -33,6 +34,7 @@ export function bootSettingsWindow(parent: string): ComponentType {
     ["settings", () => activateSettingsWindow(parent)],
     ...deferredSettingsPages,
     ["plugins", pluginsPages],
+    ["jumpTo", jumpToPages],
     ["agents", agentsPages],
     ["terminal", embeddedTerminal],
     ["vcs", vcsPages],
