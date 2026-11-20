@@ -1123,6 +1123,12 @@ export const commands = {
 	/**  The Java version the window's jdtls needs; `None` while it isn't installed or doesn't tell. */
 	jdtlsRequiredJava: () => typedError<number | null, IdeError>(__TAURI_INVOKE("jdtls_required_java")),
 	/**
+	 *  Launches `executable` with `args`, detached from the IDE. The executable is a
+	 *  user-chosen path from the Jump To settings (or a known app name resolved from
+	 *  PATH); arguments never go through a shell.
+	 */
+	jumpToOpen: (executable: string, args: string[]) => typedError<null, IdeError>(__TAURI_INVOKE("jump_to_open", { executable, args })),
+	/**
 	 *  Checks `url` and `token` against the server and saves them. A `?token=` in the URL
 	 *  (as JupyterLab prints it) is used when `token` is empty.
 	 */
