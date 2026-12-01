@@ -1532,7 +1532,7 @@ describe("File Details", () => {
 
   it("toggles File Details from Appearance and persists the option", () => {
     const { result } = renderHook(() => useProjectHeaderMenu());
-    type Item = Extract<MenuItem, { id?: string }>;
+    type Item = Extract<MenuItem, { kind?: "item" }>;
     const toggle = () =>
       ((result.current.find((item) => "label" in item && item.label === "Appearance") as Item).submenu as Item[]).find(
         (item) => item.id === "showFileDetails",
