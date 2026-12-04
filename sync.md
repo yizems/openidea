@@ -2,7 +2,7 @@
 我的分支是 me。远程 `origin` 是官方上游仓库,远程 `my` 是我自己的仓库。
 `main` 分支是 `origin/main` 的纯镜像(没有本地独有提交), 跟踪的是 `my/main`。
 需要依次执行以下任务(任一步失败则停止并汇报,不执行后续步骤)。
-**平台判断: 如果当前系统是 Windows, 则跳过步骤 5(编译)、6(压缩), 其余步骤照常执行。**
+**平台判断: 步骤 5(编译)、6(压缩)按平台选择命令: Windows 使用原生 `x86_64-pc-windows-msvc` 构建并压缩 exe; 其他平台沿用 macOS arm64 构建与 `ditto` 压缩。其余步骤各平台一致。**
 
 1. 同步 `main`(使用 worktree `openidea-worktrees/main`, 不要在这一步操作当前这个工作区)
    - 在该 worktree 中确认当前分支是 `main` 且工作区干净。
@@ -16,23 +16,45 @@
    - 原则: 保留 `me` 分支的定制内容, 同时合入 `main` 的新改动。
    - `Cargo.lock`、`pnpm-lock.yaml` 冲突时, 以 `main` 版本为基础重新生成, 不手工合并。
    - 汇报冲突文件及取舍。
-5. 执行编译命令, 如果报错则修复(Windows 下跳过本步骤)
+5. 执行编译命令, 如果报错则修复
    - 仅做最小修复(只改让构建通过所必需的代码), 修复内容单独提交到 `me`。
    - 依赖有变化时先 `pnpm install --frozen-lockfile`。
-   - 构建成功后确认产物 `target/aarch64-apple-darwin/release/bundle/macos/OpenIDEA.app` 存在。
+   - 构建成功后确认对应平台的产物存在(见下方各平台命令)。
    - 多次修复仍失败时停止并汇报, 不做大范围改动。
 
-```
-pnpm tauri build --target aarch64-apple-darwin
-```
+   - macOS / 其他非 Windows 平台:
 
-6. 压缩文件, 如果目标文件已存在, 则先删除(`rm -f OpenIDEA.zip`), 并确认 zip 非空(Windows 下跳过本步骤)
+     ```
+     pnpm tauri build --target aarch64-apple-darwin
+     ```
 
-```
-ditto -c -k --sequesterRsrc --keepParent \
-  target/aarch64-apple-darwin/release/bundle/macos/OpenIDEA.app \
-  OpenIDEA.zip
-```
+     产物: `target/aarch64-apple-darwin/release/bundle/macos/OpenIDEA.app`
+
+   - Windows (原生 x64):
+     ```
+     RUSTFLAGS="-C debuginfo=0" pnpm tauri build --target x86_64-pc-windows-msvc --no-bundle
+     ```
+     `RUSTFLAGS` 用于规避本机 MSVC 链接器的 LNK1207(PDB 格式不兼容); `--no-bundle` 跳过 msi/nsis 打包(本机未安装 WiX/NSIS), 只产出可运行的 exe。若本机装有 WiX/NSIS, 可去掉 `--no-bundle` 一并产出安装包。
+     产物: `target/x86_64-pc-windows-msvc/release/openidea.exe`(以及同目录下存在的 `WebView2Loader.dll`)
+
+6. 压缩文件, 如果目标文件已存在, 则先删除(`rm -f OpenIDEA.zip`), 并确认 zip 非空。按平台选择命令:
+
+   - macOS / 其他非 Windows 平台:
+
+     ```
+     ditto -c -k --sequesterRsrc --keepParent \
+       target/aarch64-apple-darwin/release/bundle/macos/OpenIDEA.app \
+       OpenIDEA.zip
+     ```
+
+   - Windows (压缩步骤 5 产出的 exe):
+     ```powershell
+     $dir = "target/x86_64-pc-windows-msvc/release"
+     $files = @("$dir/openidea.exe")
+     if (Test-Path "$dir/WebView2Loader.dll") { $files += "$dir/WebView2Loader.dll" }
+     Compress-Archive -Path $files -DestinationPath OpenIDEA.zip -Force
+     if ((Get-Item OpenIDEA.zip).Length -eq 0) { exit 1 }
+     ```
 
 7. 创建 tag
    - `package.json` 中的 `version`(如 0.1.32)是官方版本号。**不要修改代码中任何版本号**(package.json / tauri.conf.json / Cargo.toml 保持三段式)。
@@ -44,6 +66,6 @@ ditto -c -k --sequesterRsrc --keepParent \
 8. 推送(都推送到我自己的仓库 `my`, 不要推送到 `origin`)
    - `git push --force-with-lease my me`(已授权强制推送)。
    - `git push my <新tag>`。
-9. 汇报: `main` 同步情况、冲突文件及取舍、构建修复内容、新 tag(Windows 下注明已跳过编译/压缩)。
+9. 汇报: `main` 同步情况、冲突文件及取舍、构建修复内容、各平台编译与压缩结果、新 tag。
 
 不需要: 添加 upstream、备份分支、固化成脚本、修改版本号。
