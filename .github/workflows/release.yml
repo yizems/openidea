@@ -64,6 +64,12 @@ jobs:
       - name: macOS deps
         run: brew install unixodbc
       - run: pnpm install --frozen-lockfile
+      # tauri-action takes the first tauri.conf.json it finds in the checkout, and mobile/ sorts
+      # before src-tauri/: without this it looks for the mobile app's bundles and fails with
+      # "No artifacts were found" (productName "OpenIDEA Mobile").
+      - name: Hide the mobile app's config
+        shell: bash
+        run: rm mobile/tauri.conf.json
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
