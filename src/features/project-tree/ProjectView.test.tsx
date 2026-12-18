@@ -984,7 +984,7 @@ describe("ProjectView", () => {
       ok({ appearance: { treeStickyScroll: JSON.parse(value) as boolean } }),
     );
     const { result } = renderHook(() => useProjectHeaderMenu());
-    type Item = Extract<MenuItem, { id?: string }>;
+    type Item = Extract<MenuItem, { kind?: "item" }>;
     const appearance = () => (result.current[1] as Item).submenu as Item[];
     const item = () => appearance().find((entry) => entry.id === "treeStickyScroll")!;
     try {
