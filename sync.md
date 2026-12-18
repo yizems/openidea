@@ -15,6 +15,7 @@
 4. 解决冲突
    - 原则: 保留 `me` 分支的定制内容, 同时合入 `main` 的新改动。
    - `Cargo.lock`、`pnpm-lock.yaml` 冲突时, 以 `main` 版本为基础重新生成, 不手工合并。
+   - **GitHub Actions: 只保留 `Release` 的 workflow(`.github/workflows/release.yml`), 删除 `.github/workflows/` 下其他所有 workflow 文件**(rebase 会把 `main` 的 workflow 带进来, 在此一并删掉)。
    - 汇报冲突文件及取舍。
 5. 执行编译命令, 如果报错则修复
    - 仅做最小修复(只改让构建通过所必需的代码), 修复内容单独提交到 `me`。
