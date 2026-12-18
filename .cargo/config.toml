@@ -5,3 +5,9 @@
 # still wins: this is only the default for local builds and CI.
 [env]
 MACOSX_DEPLOYMENT_TARGET = "11.0"
+
+# Use rust-lld instead of link.exe for Windows MSVC builds. rust-lld is bundled
+# with the Rust toolchain; it is significantly faster for this large workspace.
+# Scoped to the MSVC target so macOS CI and Android builds are unaffected.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"
