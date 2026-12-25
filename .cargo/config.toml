@@ -8,3 +8,9 @@ MACOSX_DEPLOYMENT_TARGET = "11.0"
 # The system GSS framework: with Homebrew's krb5 installed, the build would link that instead,
 # and the app would not start on a Mac without it.
 LIBGSSAPI_IMPL = "apple"
+
+# Use rust-lld instead of link.exe for Windows MSVC builds. rust-lld is bundled
+# with the Rust toolchain; it is significantly faster for this large workspace.
+# Scoped to the MSVC target so macOS CI and Android builds are unaffected.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"

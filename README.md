@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/l0ng-ai/openidea/releases/latest"><b>Download</b></a>
+  <a href="https://github.com/yizems/openidea/releases/latest"><b>Download</b></a>
   &nbsp;·&nbsp;
   <a href="https://openidea.sh">Website</a>
   &nbsp;·&nbsp;
@@ -98,3 +98,21 @@ The plugin API is still a preview.
 [Apache 2.0](LICENSE). Bundled third-party assets are listed in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
 <sub>Not affiliated with JetBrains. IntelliJ IDEA is a trademark of JetBrains s.r.o.</sub>
+
+## me
+
+```
+CARGO_PROFILE_RELEASE_LTO=off \
+CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
+CARGO_PROFILE_RELEASE_INCREMENTAL=true \
+pnpm tauri build --target aarch64-apple-darwin
+
+
+pnpm tauri build --target aarch64-apple-darwin
+
+target/aarch64-apple-darwin/release/bundle/macos/OpenIDEA.app/Contents/MacOS/openidea: Mach-O 64-bit executable arm64
+
+ditto -c -k --sequesterRsrc --keepParent \
+  target/aarch64-apple-darwin/release/bundle/macos/OpenIDEA.app \
+  OpenIDEA.zip
+```
